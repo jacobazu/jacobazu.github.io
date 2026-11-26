@@ -329,9 +329,9 @@
     const bp = ba && ba.pnl;
     t.push(tile("https://jacobazu.github.io/dk1-battery-trade/", "Battery, paper P&amp;L", bp ? eur(sum(bp.daily)) : "",
       bp ? `over ${bp.daily.length} days, 1 MW / 2 MWh, after fees` : "", !!bp));
-    const ip = im && im.pnl;
-    t.push(tile("https://jacobazu.github.io/dk1-imbalance-forecasting/", "Imbalance, paper P&amp;L", ip ? eur(sum(ip.daily)) : "",
-      ip ? `over ${ip.daily.length} days` + (ip.long ? `, against ${eur(sum(ip.long))} for always long` : "") : "", !!ip));
+    const ic = im && im.checks && im.checks[0];
+    t.push(tile("https://jacobazu.github.io/dk1-imbalance-forecasting/", "Imbalance, next hour", ic ? ic.value : "",
+      "lower log loss than the benchmark, scored live", !!ic));
     let cm = null;
     if (cb) {
       const rows = cb.trim().split("\n"), h = rows[0].split(","), i = n => h.indexOf(n);

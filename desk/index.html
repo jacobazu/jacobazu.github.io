@@ -133,11 +133,9 @@ function drawBattery(d) {
 
 function imbalanceCard(d) {
   if (!d) return `<div class="card off">${head(d, "Imbalance")}<div class="big">–</div></div>`;
-  const t = d.tomorrow, p = d.pnl, n = p ? p.daily.length : 0, up = n ? p.daily.filter(v => v > 0).length : 0;
-  const strip = n ? squares(p.daily, v => v > 0 ? C.green : C.red, (v, i) => `${day(p.dates[i])}: ${eur(v)}`) : "";
-  return `<div class="card">${head(d, "Imbalance · " + (t ? day(t.date) : "next hours"))}
-    <div class="big">${t ? eur(t.expected) : "–"}<small>${t ? "paper, " + day(t.date) : ""}</small></div><div class="chart" id="c-imbalance"></div><div class="lbl" style="margin-top:0">next hours: <b style="color:#c0800c">up</b>, none, <b style="color:#1c7fb0">down</b></div>
-    ${strip}<div class="lbl">last ${n} days · ${up} in profit</div></div>`;
+  const c = d.checks && d.checks[0];
+  return `<div class="card">${head(d, "Imbalance · next hours")}
+    <div class="big">${c ? c.value : "–"}<small>${c ? "better than the benchmark, next hour" : ""}</small></div><div class="chart" id="c-imbalance"></div><div class="lbl" style="margin-top:0">next hours: <b style="color:#c0800c">up</b>, none, <b style="color:#1c7fb0">down</b></div></div>`;
 }
 function drawImbalance(d) {
   if (!d || !d.hours) return;
@@ -154,8 +152,6 @@ function drawBook(b, im) {
   const tr = [], add = (dates, y, name, colour, dash) => tr.push({ x: dates, y: cum(y), mode: "lines", name,
     line: { color: colour, width: dash ? 1.5 : 2.5, dash: dash || "solid" }, hovertemplate: name + " %{y:,.0f} €<extra></extra>" });
   if (b && b.pnl) add(b.pnl.dates, b.pnl.daily, "Battery", C.orange);
-  if (im && im.pnl) { add(im.pnl.dates, im.pnl.daily, "Imbalance", C.blue);
-                      if (im.pnl.long) add(im.pnl.dates, im.pnl.long, "Always long", C.grey, "dot"); }
   if (!tr.length) return;
   const narrow = window.innerWidth < 600;
   plot("c-book", tr, { ...BASE, margin: { l: 52, r: narrow ? 10 : 150, t: 8, b: 26 }, showlegend: narrow,
