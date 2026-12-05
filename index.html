@@ -120,6 +120,8 @@
   details.folder[open] > summary { margin-bottom: 26px; }
   details.folder .item { animation: fold .3s ease-out; }
   details.folder .item:last-of-type { padding-bottom: 6px; }
+  details.folder h4 { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 18px; }
 
   /* phones: the sidebar becomes a bar at the top with a menu */
   @media (max-width: 860px) {
@@ -182,7 +184,9 @@
       <p class="note">Click a folder to fold it out, and "dashboard" under a project to open it.</p>
 
       <details class="folder">
-        <summary>DK1 power market <span class="tag live">4 live</span><span class="sub">4 projects · prices, battery trading, imbalance, offshore wind</span></summary>
+        <summary>DK1 power market <span class="tag live">5 live</span><span class="sub">7 projects · live forecasts, trading, case studies</span></summary>
+
+        <h4>Live forecasts</h4>
 
         <div class="item">
           <h3>DK1 day-ahead prices</h3>
@@ -218,6 +222,35 @@
             comes after it. Onshore wind and solar were tried too, but didn't beat Energinet.</p>
           <p class="links"><a href="https://jacobazu.github.io/dk1-renewables-forecasting/">dashboard</a><a href="https://github.com/jacobazu/dk1-renewables-forecasting">code</a></p>
         </div>
+
+        <h4>Trading</h4>
+
+        <div class="item">
+          <h3>DK1 paper strategies as P&amp;L</h3>
+          <p class="tags"><span class="tag">Python</span><span class="tag live">Live</span></p>
+          <p>The battery and the day-ahead-to-imbalance test, judged the way a desk would: P&amp;L path, drawdown, Sharpe
+            and a small trader's fees, with a sizing rule and a loss limit.</p>
+          <p class="links"><a href="https://jacobazu.github.io/dk1-pnl/">dashboard</a><a href="https://github.com/jacobazu/dk1-pnl">code</a></p>
+        </div>
+
+        <h4>Case studies</h4>
+
+        <div class="item">
+          <h3>Bid curves for the battery</h3>
+          <p class="tags"><span class="tag">Python</span><span class="tag">Case study</span></p>
+          <p>The simulated battery bids a curve for each hour instead of fixed volumes: sell more if the price clears
+            higher. The curves are built from price scenarios, so the battery can deliver whatever clears. In the
+            backtest every curve came out flat, the same as fixed volumes.</p>
+          <p class="links"><a href="https://jacobazu.github.io/dk1-battery-trade/backtest.html#tab-t7">backtest</a><a href="https://github.com/jacobazu/dk1-battery-trade/tree/main/bids">code</a></p>
+        </div>
+
+        <div class="item">
+          <h3>DK1-Germany transmission rights</h3>
+          <p class="tags"><span class="tag">Python</span><span class="tag">WIP</span></p>
+          <p>A right to send power across the border is an option on the price difference. Were they sold for less than
+            they paid out? 2007 to 2022.</p>
+          <p class="links"><a href="https://github.com/jacobazu/dk1-de-rights">code and results</a></p>
+        </div>
       </details>
 
       <div class="item">
@@ -229,28 +262,19 @@
       </div>
 
       <div class="item">
-        <h3>DK1-Germany transmission rights</h3>
+        <h3>Nordic reserve capacity prices</h3>
+        <p class="tags"><span class="tag">Paper</span><span class="tag">WIP</span></p>
+        <p>A paper in the making: forecasting Nordic reserve capacity prices a day ahead, and the price falls. When
+          prices fell, how far and how fast, and can a lasting fall be told from a passing drop?</p>
+      </div>
+
+      <div class="item">
+        <h3>TabPFN-4 on European power prices</h3>
         <p class="tags"><span class="tag">Python</span><span class="tag">WIP</span></p>
-        <p>A right to send power across the border is an option on the price difference. Were they sold for less than
-          they paid out? 2007 to 2022.</p>
-        <p class="links"><a href="https://github.com/jacobazu/dk1-de-rights">code and results</a></p>
-      </div>
-
-      <div class="item">
-        <h3>DK1 paper strategies as P&amp;L</h3>
-        <p class="tags"><span class="tag">Python</span><span class="tag">Live</span></p>
-        <p>The battery and the day-ahead-to-imbalance test, judged the way a desk would: P&amp;L path, drawdown, Sharpe
-          and a small trader's fees, with a sizing rule and a loss limit.</p>
-        <p class="links"><a href="https://jacobazu.github.io/dk1-pnl/">dashboard</a><a href="https://github.com/jacobazu/dk1-pnl">code</a></p>
-      </div>
-
-      <div class="item">
-        <h3>Bid curves for the battery</h3>
-        <p class="tags"><span class="tag">Python</span><span class="tag">Case study</span></p>
-        <p>The simulated battery bids a curve for each hour instead of fixed volumes: sell more if the price clears
-          higher. The curves are built from price scenarios, so the battery can deliver whatever clears. In the
-          backtest every curve came out flat, the same as fixed volumes.</p>
-        <p class="links"><a href="https://jacobazu.github.io/dk1-battery-trade/backtest.html#tab-t7">backtest</a><a href="https://github.com/jacobazu/dk1-battery-trade/tree/main/bids">code</a></p>
+        <p>Day-ahead prices for every European bidding zone since 2015, forecast with TabPFN-4 at growing table sizes,
+          for Prior Labs' "Go Big with TabPFN-4" challenge. Does the forecast get better as the model sees more of the
+          table, and can it tell which hours will go negative?</p>
+        <p class="links"><a href="https://github.com/jacobazu/priorlabschallenge">code and results</a></p>
       </div>
 
     </div>
