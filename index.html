@@ -5,16 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jacob Qazizada</title>
 <meta name="description" content="Jacob Qazizada, MSc Mathematics-Economics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #ffffff;
-    --bg2: #ffffff;
+    --bg2: #faf8f6;
     --text: #1c1917;
     --muted: #78716c;
     --line: #e7e5e4;
     --accent: #c0800c;
     --link: #9a5b06;
-    --side: #f6f6f5;
+    --side: #faf8f6;
     --side-text: #44403c;
     --tag: #f5f2ef;
     color-scheme: light;
@@ -25,7 +28,7 @@
     margin: 0;
     background: #ffffff;
     color: var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     font-size: 16.5px;
     line-height: 1.65;
   }
@@ -41,16 +44,16 @@
             display: block; object-fit: cover; flex: 0 0 auto; }
   aside .name { color: var(--text); font-size: 22px; font-weight: 500; margin: 16px 0 2px; }
   aside .role { font-size: 13.5px; color: var(--muted); margin: 0 0 18px; }
-  .gh { display: inline-flex; width: 30px; height: 30px; color: var(--muted);
+  .gh { display: inline-flex; width: 38px; height: 38px; border-radius: 50%; background: #ffffff; border: 1px solid var(--line); color: var(--text);
         align-items: center; justify-content: center; }
-  .gh:hover { color: var(--text); text-decoration: none; }
+  .gh:hover { background: var(--text); color: #ffffff; text-decoration: none; }
   .social { display: flex; gap: 10px; }
   nav { margin-top: 36px; width: 100%; text-align: left; }
-  nav a { display: flex; align-items: center; gap: 12px; color: var(--side-text); padding: 7px 16px; font-size: 15px;
-          margin-bottom: 2px; }
-  nav a:hover { color: var(--text); text-decoration: none; }
-  nav a.active { color: var(--text); font-weight: 600; text-decoration: none; }
-  nav a.active svg { color: var(--text) !important; }
+  nav a { display: flex; align-items: center; gap: 12px; color: var(--side-text); padding: 9px 16px;
+          border-radius: 99px; font-size: 15px; margin-bottom: 4px; }
+  nav a:hover { color: var(--text); background: #f0ece8; text-decoration: none; }
+  nav a.active { color: #ffffff; background: var(--text); text-decoration: none; }
+  nav a.active svg { color: #ffffff !important; }
   nav a.active svg, nav a:hover svg { color: var(--accent); }
   nav svg { width: 18px; height: 18px; color: var(--muted); flex: 0 0 18px; }
   .menu { display: none; }
@@ -58,10 +61,13 @@
   /* content */
   main { margin-left: 270px; }
   section { padding: 88px 8vw 72px; }
+  section:nth-of-type(even) { background: var(--bg2); }
   .wrap { max-width: 760px; }
-  h2 { font-size: 28px; font-weight: 600; margin: 0 0 28px; }
+  h2 { font-size: 28px; font-weight: 500; letter-spacing: -0.015em; margin: 0 0 32px; padding-bottom: 14px; position: relative; }
+  h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 48px; height: 3px; background: var(--accent);
+              border-radius: 2px; }
   #home { min-height: 70vh; display: flex; align-items: center; }
-  #home h1 { font-size: 52px; font-weight: 600; margin: 0 0 8px; letter-spacing: -0.01em; line-height: 1.05; }
+  #home h1 { font-size: 52px; font-weight: 500; margin: 0 0 8px; letter-spacing: -0.03em; line-height: 1.05; }
   #home .sub { color: var(--muted); margin: 0 0 28px; font-size: 18px; }
   #home .intro { font-size: 20px; max-width: 560px; margin: 0; }
 
@@ -71,17 +77,18 @@
   .item::before { content: ""; position: absolute; left: -8px; top: 6px; width: 14px; height: 14px; border-radius: 50%;
                   background: #ffffff; border: 2px solid var(--accent); }
   section:nth-of-type(even) .item::before { background: var(--bg2); }
-  #projects .item { border-left: none; padding: 0 0 36px; }
-  #projects .item::before { display: none; }
   .item h3 { font-size: 19px; font-weight: 500; margin: 0 0 6px; line-height: 1.4; }
   .tags { margin: 0 0 10px; }
-  .tag { display: inline; font-size: 14px; color: var(--muted); margin-right: 12px; }
-  .tag.live { color: #15803d; font-weight: 600; }
+  .tag { display: inline-block; font-size: 12.5px; color: var(--muted); background: var(--tag); border-radius: 999px;
+         padding: 1px 10px; margin-right: 6px; }
+  .tag.live { color: #ffffff; background: #15803d; font-weight: 600; }
+  .tag.live::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+                      background: #ffffff; margin: 0 6px 1px 0; animation: pulse 2s ease-in-out infinite; }
   .item p { margin: 0 0 10px; }
   .note { color: var(--muted); font-size: 15px; }
   .note b { color: var(--text); font-weight: 500; }
   .links { font-size: 15px; }
-  .links a + a { margin-left: 16px; }
+  .links a + a::before { content: "·"; color: var(--muted); margin: 0 8px; }
   .when { color: var(--muted); font-size: 14.5px; }
 
   /* the cat: click to fold out */
@@ -96,10 +103,14 @@
   details img { display: block; width: 240px; max-width: 100%; margin-top: 16px; border-radius: 12px; }
   details p { margin-top: 10px; font-size: 15px; }
   details[open] img, details[open] p { animation: fold .3s ease-out; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) { .tag.live::before { animation: none; } }
   @keyframes fold { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 
   /* a folder of projects: click to fold out */
-  details.folder { color: var(--text); margin: 0 0 40px; }
+  details.folder { color: var(--text); margin: 0 0 36px; border: 1px solid var(--line); border-radius: 14px;
+                   padding: 18px 22px; background: #ffffff; }
+  section:nth-of-type(even) details.folder { background: #ffffff; }
   details.folder > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; color: var(--text);
                              font-size: 19px; font-weight: 500; }
   details.folder > summary::before { align-self: center; color: var(--accent); }
@@ -109,7 +120,8 @@
   details.folder[open] > summary { margin-bottom: 26px; }
   details.folder .item { animation: fold .3s ease-out; }
   details.folder .item:last-of-type { padding-bottom: 6px; }
-  details.folder h4 { font-size: 15px; font-weight: 600; color: var(--muted); margin: 0 0 16px; }
+  details.folder h4 { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 18px; }
 
   /* phones: the sidebar becomes a bar at the top with a menu */
   @media (max-width: 860px) {
@@ -172,7 +184,7 @@
       <p class="note">Click a folder to fold it out, and "dashboard" under a project to open it.</p>
 
       <details class="folder">
-        <summary>DK1 power market <span class="tag live">5 live</span><span class="sub">7 projects: live forecasts, trading and case studies</span></summary>
+        <summary>DK1 power market <span class="tag live">5 live</span><span class="sub">7 projects · live forecasts, trading, case studies</span></summary>
 
         <h4>Live forecasts</h4>
 
@@ -273,19 +285,19 @@
       <h2>Experience</h2>
       <div class="item">
         <h3>Student quantitative analyst</h3>
-        <p class="when">SBK Nordic ApS, 2023 to January 2026</p>
+        <p class="when">SBK Nordic ApS · 2023 to January 2026</p>
         <p>Forecasting power production from a wind farm and analysing electricity losses in production, with Siemens
           Energy as the client.</p>
       </div>
       <div class="item">
         <h3>Teaching assistant, mathematics institute</h3>
-        <p class="when">Aalborg University, 2025 to 2026, part time</p>
+        <p class="when">Aalborg University · 2025 to 2026, part time</p>
         <p>Courses include: Applied Statistics for Business Economics, several calculus courses, Linear Algebra, Analysis 1 and
           Analysis 2.</p>
       </div>
       <div class="item">
         <h3>Maths tutor</h3>
-        <p class="when">GoTutor, 2020 to 2026</p>
+        <p class="when">GoTutor · 2020 to 2026</p>
         <p>Private tutoring in mathematics.</p>
       </div>
     </div>
@@ -296,13 +308,13 @@
       <h2>Education</h2>
       <div class="item">
         <h3>MSc Mathematics-Economics</h3>
-        <p class="when">Aalborg University, 2026</p>
+        <p class="when">Aalborg University · 2026</p>
         <p>Courses include stochastic calculus, computational and Bayesian statistics, econometrics, mixed effects
           models and duration analysis.</p>
       </div>
       <div class="item">
         <h3>BSc Mathematics-Economics</h3>
-        <p class="when">Aalborg University, 2024</p>
+        <p class="when">Aalborg University · 2024</p>
       </div>
     </div>
   </section>

@@ -4,24 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DK1 desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
 <style>
   :root { --ink: #1c1917; --grey: #78716c; --line: #ebe7e3; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: #ffffff; color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  body { margin: 0; background: #ffffff; color: var(--ink); font: 15px/1.45 "Instrument Sans", system-ui, Arial, sans-serif; }
   header { background: #fff; border-bottom: 1px solid var(--line); padding: 12px 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
   header h1 { font-size: 18px; margin: 0; }
   header .when { color: var(--grey); font-size: 14px; }
   header a { margin-left: auto; color: #9a5b06; font-size: 14px; }
   main { max-width: 1240px; margin: 0 auto; padding: 18px 16px 40px; }
-  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   @media (max-width: 960px) { .grid3 { grid-template-columns: 1fr; } }
-  .card { padding: 4px 0 0; margin-bottom: 32px; min-width: 0; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: none;
+          padding: 14px 16px; margin-bottom: 16px; min-width: 0; }
   .card.off { opacity: .55; }
   .top { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--grey); }
   .top a { color: inherit; text-decoration: none; } .top a:hover { color: var(--ink); }
   .dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; display: inline-block; }
-  .big { font-size: 30px; font-weight: 400; font-variant-numeric: tabular-nums; margin: 2px 0 0; }
+  .big { font-size: 30px; font-weight: 650; font-variant-numeric: tabular-nums; margin: 2px 0 0; }
   .big small { font-size: 14px; font-weight: 500; color: var(--grey); margin-left: 6px; }
   .big .bad { font-size: 16px; color: #b91c1c; margin-left: 10px; font-weight: 600; }
   .chart { height: 170px; }
@@ -70,7 +73,7 @@ const day = s => new Date(s + "T12:00:00").toLocaleDateString("en-GB", { weekday
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const cum = a => a.reduce((o, x) => (o.push((o.length ? o[o.length - 1] : 0) + x), o), []);
 const BASE = { margin: { l: 34, r: 8, t: 6, b: 24 }, paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
-               font: { family: "system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif", size: 11, color: C.grey }, showlegend: false, hovermode: "x unified",
+               font: { family: "Instrument Sans, Arial", size: 11, color: C.grey }, showlegend: false, hovermode: "x unified",
                xaxis: { gridcolor: C.grid, zeroline: false }, yaxis: { gridcolor: C.grid, zeroline: false } };
 const CFG = { displayModeBar: false, responsive: true };
 const plot = (id, tr, lay) => Plotly.newPlot(id, tr, structuredClone(lay), CFG);
@@ -90,9 +93,9 @@ function priceCard(d) {
   const f = d.forecast, ds = d.days;
   const hits = ds ? squares(ds.inside, (v, i) => { const s = v / ds.n[i]; return s >= .9 ? C.green : s >= .75 ? C.amber : C.red; },
     (v, i) => `${day(ds.dates[i])}: ${v} of ${ds.n[i]} hours inside the 90% range`) : "";
-  return `<div class="card">${head(d, "Price, " + day(f.date))}
+  return `<div class="card">${head(d, "Price · " + day(f.date))}
     <div class="big">${f.mean}<small>€/MWh on average</small></div><div class="chart" id="c-price"></div>
-    ${hits}<div class="lbl">${ds ? `last ${ds.inside.length} days, ${Math.round(100 * sum(ds.inside) / sum(ds.n))}% of hours inside the 90% range` : ""}</div></div>`;
+    ${hits}<div class="lbl">${ds ? `last ${ds.inside.length} days · ${Math.round(100 * sum(ds.inside) / sum(ds.n))}% of hours inside the 90% range` : ""}</div></div>`;
 }
 function drawPrice(d) {
   if (!d || !d.curve) return;
@@ -101,7 +104,7 @@ function drawPrice(d) {
     tr.push({ x: c.hour, y: c.hi, mode: "lines", line: { width: 0 }, hoverinfo: "skip" },
             { x: c.hour, y: c.lo, mode: "lines", line: { width: 0 }, fill: "tonexty", fillcolor: "rgba(192,128,12,.16)", hoverinfo: "skip" });
   tr.push({ x: c.hour, y: c.mean, mode: "lines", line: { color: C.orange, width: 2.5 },
-            customdata: c.lo.map((v, i) => [v, c.hi[i]]), hovertemplate: "%{y:.0f} €/MWh, 9 in 10: %{customdata[0]:.0f} to %{customdata[1]:.0f}<extra></extra>" });
+            customdata: c.lo.map((v, i) => [v, c.hi[i]]), hovertemplate: "%{y:.0f} €/MWh · 9 in 10: %{customdata[0]:.0f}–%{customdata[1]:.0f}<extra></extra>" });
   plot("c-price", tr, { ...BASE, xaxis: { ...BASE.xaxis, dtick: 6, ticksuffix: ":00" }, yaxis: { ...BASE.yaxis, type: "linear" } });
 }
 
@@ -111,9 +114,9 @@ function batteryCard(d) {
   const p = d.pnl, n = p ? p.daily.length : 0, k = n && p.floor ? p.daily.filter((v, i) => v < p.floor[i]).length : 0;
   const strip = n && p.floor ? squares(p.daily, (v, i) => v < p.floor[i] ? C.red : C.ink,
     (v, i) => `${day(p.dates[i])}: earned ${eur(v)}, bad day ${eur(p.floor[i])}`) : "";
-  return `<div class="card">${head(d, "Battery, " + day(t.date))}
+  return `<div class="card">${head(d, "Battery · " + day(t.date))}
     <div class="big">${eur(t.expected)}<span class="bad">bad day ${eur(t.bad)}</span></div><div class="chart" id="c-battery"></div>
-    ${strip}<div class="lbl">last ${n} days, ${k} below the bad day</div></div>`;
+    ${strip}<div class="lbl">last ${n} days · ${k} below the bad day</div></div>`;
 }
 function drawBattery(d) {
   if (!d || !d.tomorrow || !d.plan) return;
@@ -130,7 +133,7 @@ function drawBattery(d) {
 function imbalanceCard(d) {
   if (!d) return `<div class="card off">${head(d, "Imbalance")}<div class="big">–</div></div>`;
   const c = d.checks && d.checks[0];
-  return `<div class="card">${head(d, "Imbalance, next hours")}
+  return `<div class="card">${head(d, "Imbalance · next hours")}
     <div class="big">${c ? c.value : "–"}<small>${c ? "better than the benchmark, next hour" : ""}</small></div><div class="chart" id="c-imbalance"></div><div class="lbl" style="margin-top:0">next hours: <b style="color:#c0800c">up</b>, none, <b style="color:#1c7fb0">down</b></div></div>`;
 }
 function drawImbalance(d) {
@@ -197,7 +200,7 @@ function health(all) {
       <a href="https://jacobazu.github.io/models/">Every model tested ›</a>
       <a href="https://jacobazu.github.io/ppa/">PPA pricing ›</a><a href="https://jacobazu.github.io/">About me ›</a></div>`;
   drawPrice(all.price); drawBattery(all.battery); drawImbalance(all.imbalance); drawBook(all.battery, all.imbalance);
-  document.getElementById("foot").innerHTML = `Positions saved before prices were known, never changed, <a href="https://github.com/jacobazu">code</a>`;
+  document.getElementById("foot").innerHTML = `Positions saved before prices were known, never changed · <a href="https://github.com/jacobazu">code</a>`;
 })();
 </script>
 </body>
