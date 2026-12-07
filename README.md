@@ -1,1 +1,1 @@
-https://jacobazu.github.io
+https://jacobq.dk

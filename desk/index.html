@@ -55,15 +55,15 @@
 </head>
 <body>
 <header><h1>DK1 desk</h1><span class="when" id="when"></span>
-<a href="https://jacobazu.github.io/">jacobazu.github.io</a></header>
+<a href="https://jacobq.dk/">jacobq.dk</a></header>
 <main id="main"><div class="card">Loading…</div></main>
 <footer id="foot"></footer>
 <script>
 // each dashboard publishes a desk.json when it updates; this page only draws them side by side
 const SRC = {
-  price:     "https://jacobazu.github.io/dk1-price-forecasting/desk.json",
-  battery:   "https://jacobazu.github.io/dk1-battery-trade/desk.json",
-  imbalance: "https://jacobazu.github.io/dk1-imbalance-forecasting/desk.json",
+  price:     "https://jacobq.dk/dk1-price-forecasting/desk.json",
+  battery:   "https://jacobq.dk/dk1-battery-trade/desk.json",
+  imbalance: "https://jacobq.dk/dk1-imbalance-forecasting/desk.json",
 };
 const C = { ink: "#1c1917", grey: "#78716c", soft: "#d6d3d1", grid: "#f0ece8", orange: "#c0800c", blue: "#1c7fb0",
             sky: "#1c7fb0", green: "#15803d", amber: "#b45309", red: "#b91c1c" };
@@ -196,11 +196,11 @@ function health(all) {
       <div class="key"><span><b class="dot" style="background:${C.green}"></b>on target</span><span><b class="dot" style="background:${C.amber}"></b>watch</span>
       <span><b class="dot" style="background:${C.red}"></b>off</span><span><b style="width:2px;height:14px;background:${C.ink}"></b>aim</span></div></div>
     <h2>Also running</h2>
-    <div class="card links"><a href="https://jacobazu.github.io/dk1-renewables-forecasting/">Offshore wind forecast ›</a>
-      <a href="https://jacobazu.github.io/models/">Every model tested ›</a>
-      <a href="https://jacobazu.github.io/ppa/">PPA pricing ›</a><a href="https://jacobazu.github.io/">About me ›</a></div>`;
+    <div class="card links"><a href="https://jacobq.dk/dk1-renewables-forecasting/">Offshore wind forecast ›</a>
+      <a href="https://jacobq.dk/models/">Every model tested ›</a>
+      <a href="https://jacobq.dk/ppa/">PPA pricing ›</a><a href="https://jacobq.dk/">About me ›</a></div>`;
   drawPrice(all.price); drawBattery(all.battery); drawImbalance(all.imbalance); drawBook(all.battery, all.imbalance);
-  document.getElementById("foot").innerHTML = `Positions saved before prices were known, never changed · <a href="https://github.com/jacobazu">code</a>`;
+  document.getElementById("foot").innerHTML = `Positions saved before prices were known, never changed · <a href="https://codeberg.org/jacobazu">code</a>`;
 })();
 </script>
 </body>
