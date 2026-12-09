@@ -200,9 +200,9 @@
         <div class="item">
           <h3>DK1 battery trading</h3>
           <p class="tags"><span class="tag">Python</span><span class="tag live">Live</span></p>
-          <p>A simulated 2 MWh battery, no physical asset. It buys in the cheap hours and sells in the expensive ones,
-            planned every day on my price forecast, after fees and wear. Each plan comes with its risk: what we expect
-            to make and what a bad day (1 in 20) looks like. Also compares day-ahead trading with the reserve markets.</p>
+          <p>A simulated 1 MW / 2 MWh battery traded three ways on the same days: day-ahead only on my price
+            forecast, Energinet's reserves only, and a hands-off mix that holds capacity for Energinet and trades
+            day-ahead in the rest. Each uses only what is known when it decides.</p>
           <p class="links"><a href="https://jacobq.dk/dk1-battery-trade/">dashboard</a><a href="https://codeberg.org/jacobazu/dk1-battery-trade">code</a></p>
         </div>
 
@@ -223,16 +223,6 @@
         </div>
 
         <h4>Case studies</h4>
-
-        <div class="item">
-          <h3>What a battery is worth in 2027</h3>
-          <p class="tags"><span class="tag">Python</span><span class="tag">Case study</span></p>
-          <p>The same simulated battery valued for 2027 from the DK1 forward prices of 3 Dec 2026, on price paths
-            tested against eight past years. About 236 € a day from day-ahead trading, and about twice that with
-            Energinet's reserves if their prices hold. Selling forwards removes about half the variance of the trading
-            income.</p>
-          <p class="links"><a href="https://jacobq.dk/dk1-battery-trade/value.html">case study</a><a href="https://codeberg.org/jacobazu/dk1-battery-trade/src/branch/main/value">code</a></p>
-        </div>
 
         <div class="item">
           <h3>DK1-Germany transmission rights</h3>
