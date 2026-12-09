@@ -133,8 +133,8 @@ function drawBattery(d) {
 function imbalanceCard(d) {
   if (!d) return `<div class="card off">${head(d, "Imbalance")}<div class="big">–</div></div>`;
   const c = d.checks && d.checks[0];
-  return `<div class="card">${head(d, "Imbalance · next hours")}
-    <div class="big">${c ? c.value : "–"}<small>${c ? "better than the benchmark, next hour" : ""}</small></div><div class="chart" id="c-imbalance"></div><div class="lbl" style="margin-top:0">next hours: <b style="color:#c0800c">up</b>, none, <b style="color:#1c7fb0">down</b></div></div>`;
+  return `<div class="card">${head(d, "Imbalance, next quarters")}
+    <div class="big">${c ? c.value : "–"}<small>${c ? "better than the benchmark, next quarter" : ""}</small></div><div class="chart" id="c-imbalance"></div><div class="lbl" style="margin-top:0">next quarters: <b style="color:#c0800c">up</b>, none, <b style="color:#1c7fb0">down</b></div></div>`;
 }
 function drawImbalance(d) {
   if (!d || !d.hours) return;
