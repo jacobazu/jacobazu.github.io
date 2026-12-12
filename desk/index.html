@@ -111,12 +111,11 @@ function drawPrice(d) {
 function batteryCard(d) {
   const t = d && d.tomorrow;
   if (!t) return `<div class="card off">${head(d, "Battery")}<div class="big">–</div><div class="lbl">${d ? esc(d.status.text) : "no data"}</div></div>`;
-  const p = d.pnl, n = p ? p.daily.length : 0, k = n && p.floor ? p.daily.filter((v, i) => v < p.floor[i]).length : 0;
-  const strip = n && p.floor ? squares(p.daily, (v, i) => v < p.floor[i] ? C.red : C.ink,
-    (v, i) => `${day(p.dates[i])}: earned ${eur(v)}, bad day ${eur(p.floor[i])}`) : "";
+  const p = d.pnl, n = p ? p.daily.length : 0, k = n ? p.daily.filter(v => v < 0).length : 0;
+  const strip = n ? squares(p.daily, v => v < 0 ? C.red : C.ink, (v, i) => `${day(p.dates[i])}: earned ${eur(v)}`) : "";
   return `<div class="card">${head(d, "Battery · " + day(t.date))}
-    <div class="big">${eur(t.expected)}<span class="bad">bad day ${eur(t.bad)}</span></div><div class="chart" id="c-battery"></div>
-    ${strip}<div class="lbl">last ${n} days · ${k} below the bad day</div></div>`;
+    <div class="big">${eur(t.expected)}</div><div class="chart" id="c-battery"></div>
+    ${strip}<div class="lbl">last ${n} days · ${k} with a loss</div></div>`;
 }
 function drawBattery(d) {
   if (!d || !d.tomorrow || !d.plan) return;
@@ -134,15 +133,15 @@ function imbalanceCard(d) {
   if (!d) return `<div class="card off">${head(d, "Imbalance")}<div class="big">–</div></div>`;
   const c = d.checks && d.checks[0];
   return `<div class="card">${head(d, "Imbalance, next quarters")}
-    <div class="big">${c ? c.value : "–"}<small>${c ? "better than the benchmark, next quarter" : ""}</small></div><div class="chart" id="c-imbalance"></div><div class="lbl" style="margin-top:0">next quarters: <b style="color:#c0800c">up</b>, none, <b style="color:#1c7fb0">down</b></div></div>`;
+    <div class="big">${c ? c.value : "–"}<small>${c ? "better than the benchmark, next quarter" : ""}</small></div><div class="chart" id="c-imbalance"></div><div class="lbl" style="margin-top:0">next quarters: <b style="color:#1c7fb0">up</b>, none, <b style="color:#c0800c">down</b></div></div>`;
 }
 function drawImbalance(d) {
   if (!d || !d.hours) return;
   const h = d.hours;
   plot("c-imbalance", [
-    { x: h.time, y: h.down, type: "bar", marker: { color: C.blue }, hovertemplate: "down %{y:.0%}<extra></extra>" },
+    { x: h.time, y: h.down, type: "bar", marker: { color: C.orange }, hovertemplate: "down %{y:.0%}<extra></extra>" },
     { x: h.time, y: h.down.map((v, i) => 1 - v - h.up[i]), type: "bar", marker: { color: "#ebe7e3" }, hovertemplate: "none %{y:.0%}<extra></extra>" },
-    { x: h.time, y: h.up, type: "bar", marker: { color: C.orange }, hovertemplate: "up %{y:.0%}<extra></extra>" },
+    { x: h.time, y: h.up, type: "bar", marker: { color: C.blue }, hovertemplate: "up %{y:.0%}<extra></extra>" },
   ], { ...BASE, barmode: "stack", bargap: .15, yaxis: { ...BASE.yaxis, tickformat: ".0%", range: [0, 1], dtick: .5 },
        xaxis: { ...BASE.xaxis, nticks: 5, type: "category" } });
 }
